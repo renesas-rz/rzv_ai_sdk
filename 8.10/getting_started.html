@@ -36,7 +36,7 @@
 {"@context":"https://schema.org","@type":"WebPage","dateModified":"2026-10-07T19:33:57+09:00","description":"The best solution for starting your AI applications.","headline":"Getting Started","url":"https://renesas-rz.github.io/rzv_ai_sdk/8.10/getting_started.html"}</script>
 <!-- End Jekyll SEO tag -->
 
-    <link rel="stylesheet" href="assets/css/style.css?v=afcba4ae0ad60caa2c432ca99e7dbfc588f8db64">
+    <link rel="stylesheet" href="assets/css/style.css?v=91683bab227544ecdf01b0fb760cc848f699c3ed">
     <!--[if lt IE 9]>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
     <![endif]-->
@@ -61,7 +61,7 @@
       .old-height {
         height: 95vh;
       }
-      .latest-banner {
+      .latest-banner, .no-support-banner {
         display: none;
       }
       .latest-banner_show {
@@ -73,14 +73,26 @@
         font-weight: bold;
         line-height: 1.5em;
       }
-      .latest-banner_show a {
+      .no-support-banner_show {
+        background-color: rgb(255, 249, 141);
+        height: 5vh;
+        /* display: flex; */
+        /* align-items:center; */
+        text-align: center;
+        /* justify-content: center; */
+        color: #494949;
+        font-size: 1.5vh;
+        font-weight: bold;
+        line-height: 1.5em;
+      }
+      .latest-banner_show a, .no-support-banner_show a {
         color: #ff0000;
       }
-      .latest-banner_show a:hover, .latest-banner_show a:focus {
+      .latest-banner_show a:hover, .latest-banner_show a:focus, .no-support-banner_show a:hover, .no-support-banner_show a:focus {
         color: #7d0000;
       }
       @media print, screen and (max-width: 960px) {
-        .latest-banner_show {
+        .latest-banner_show, .no-support-banner_show {
           width: 100%;
           padding-right: 60px;
           font-size: small;
@@ -108,10 +120,15 @@
         </a>
       </div>
     </div>
+    <div class="no-support-banner ">
+      <div class=" no-support-banner_show">
+        RUHMI for RZ/V R2026-06-30 release (DRP-AI TVM) will be end-of-life and retired effective Nov. 27, 2026. See <a href="https://github.com/renesas-rz/rzv_drp-ai_tvm">GitHub</a> for more details.<br>
+        For future development, please use the <a href="https://github.com/renesas/ruhmi-mpu-drp-ai3">RUHMI MPU DRP-AI3</a>, as an alternative tool.
+      </div>
+    </div>
     <div class="wrapper">
       <header>
         <!-- <h1><a href="https://renesas-rz.github.io/rzv_ai_sdk/8.10/">Renesas RZ/V AI</a></h1> -->
-
         <h1 class="web-title"><a href="https://renesas-rz.github.io/rzv_ai_sdk/8.10/">Renesas <br class="br-sp-web-title">RZ/V AI</a></h1>
         <p class="version"><u><a class="version" href="https://renesas-rz.github.io/rzv_ai_sdk/8.10/version.html">Rev.8.10</a></u></p>
         
@@ -2623,6 +2640,61 @@ snip
             Change <code>/dev/sdb</code> to your microSD card device name.<br />
           </div>
         </li>
+        <!-- Start: Delete if mera is deleted. -->
+        <li>
+          Copy the necessary files from Docker container to the root filesystem on the board.<br />
+          <ol>
+            <li>
+              Run the following command to start the Docker container created in <a href="#step5">Step 5</a>.
+              <div class="cnt_prod cnt_prod-bg cnt_V2L">
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">sudo </span>docker start <span class="nt">-i</span> rzv2l_ai_sdk_container</code></pre></figure>
+
+              </div>
+              <div class="cnt_prod cnt_prod-bg cnt_V2H">
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">sudo </span>docker start <span class="nt">-i</span> rzv2h_ai_sdk_container</code></pre></figure>
+
+              </div>
+              <div class="cnt_prod cnt_prod-bg cnt_V2N">
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">sudo </span>docker start <span class="nt">-i</span> rzv2n_ai_sdk_container</code></pre></figure>
+
+              </div>
+            </li>
+            <li>
+              In the Docker container, run the following command to copy the necessary files to the host machine.
+              <div class="cnt_prod cnt_prod-bg cnt_V2L">
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">cp</span> /drp-ai_tvm/obj/build_runtime/v2m/lib/ /drp-ai_tvm/data <span class="nt">-r</span></code></pre></figure>
+
+              </div>
+              <div class="cnt_prod cnt_prod-bg cnt_V2H">
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">cp</span> /drp-ai_tvm/obj/build_runtime/v2h/lib/ /drp-ai_tvm/data <span class="nt">-r</span></code></pre></figure>
+
+              </div>
+              <div class="cnt_prod cnt_prod-bg cnt_V2N">
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">cp</span> /drp-ai_tvm/obj/build_runtime/v2h/lib/ /drp-ai_tvm/data <span class="nt">-r</span></code></pre></figure>
+
+              </div>
+            </li>
+            <li>
+              Exit the Docker container.
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">exit</span></code></pre></figure>
+
+            </li>
+            <li>
+              Copy the files in the "<code>lib</code>" directory to the root filesystem on the board.
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">sudo cp</span> <span class="nv">$WORK</span>/ai_sdk_setup/data/lib/<span class="k">*</span> /mnt/sd/usr/lib </code></pre></figure>
+
+            </li>
+          </ol>
+        </li>
+        <!-- End: Delete if mera is deleted. -->
         <li>
           Create the application directory on root filesystem.
 
@@ -3598,6 +3670,12 @@ window.addEventListener('DOMContentLoaded', () => {
       if (type === "old")
       {
         document.querySelectorAll(".latest-banner").forEach(elm => elm.style.display="block");
+        document.querySelectorAll("header, body, section").forEach(elm => elm.classList.add("old-height"));
+        document.querySelectorAll("body").forEach(elm => elm.classList.add("old-body"));
+      }
+      if (type === "no-support")
+      {
+        document.querySelectorAll(".no-support-banner").forEach(elm => elm.style.display="block");
         document.querySelectorAll("header, body, section").forEach(elm => elm.classList.add("old-height"));
         document.querySelectorAll("body").forEach(elm => elm.classList.add("old-body"));
       }

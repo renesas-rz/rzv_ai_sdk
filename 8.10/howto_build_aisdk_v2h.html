@@ -36,7 +36,7 @@
 {"@context":"https://schema.org","@type":"WebPage","dateModified":"2026-10-20T14:03:27+09:00","description":"The best solution for starting your AI applications.","headline":"How to build RZ/V2H AI SDK Source Code","url":"https://renesas-rz.github.io/rzv_ai_sdk/8.10/howto_build_aisdk_v2h.html"}</script>
 <!-- End Jekyll SEO tag -->
 
-    <link rel="stylesheet" href="assets/css/style.css?v=afcba4ae0ad60caa2c432ca99e7dbfc588f8db64">
+    <link rel="stylesheet" href="assets/css/style.css?v=91683bab227544ecdf01b0fb760cc848f699c3ed">
     <!--[if lt IE 9]>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
     <![endif]-->
@@ -61,7 +61,7 @@
       .old-height {
         height: 95vh;
       }
-      .latest-banner {
+      .latest-banner, .no-support-banner {
         display: none;
       }
       .latest-banner_show {
@@ -73,14 +73,26 @@
         font-weight: bold;
         line-height: 1.5em;
       }
-      .latest-banner_show a {
+      .no-support-banner_show {
+        background-color: rgb(255, 249, 141);
+        height: 5vh;
+        /* display: flex; */
+        /* align-items:center; */
+        text-align: center;
+        /* justify-content: center; */
+        color: #494949;
+        font-size: 1.5vh;
+        font-weight: bold;
+        line-height: 1.5em;
+      }
+      .latest-banner_show a, .no-support-banner_show a {
         color: #ff0000;
       }
-      .latest-banner_show a:hover, .latest-banner_show a:focus {
+      .latest-banner_show a:hover, .latest-banner_show a:focus, .no-support-banner_show a:hover, .no-support-banner_show a:focus {
         color: #7d0000;
       }
       @media print, screen and (max-width: 960px) {
-        .latest-banner_show {
+        .latest-banner_show, .no-support-banner_show {
           width: 100%;
           padding-right: 60px;
           font-size: small;
@@ -108,10 +120,15 @@
         </a>
       </div>
     </div>
+    <div class="no-support-banner ">
+      <div class=" no-support-banner_show">
+        RUHMI for RZ/V R2026-06-30 release (DRP-AI TVM) will be end-of-life and retired effective Nov. 27, 2026. See <a href="https://github.com/renesas-rz/rzv_drp-ai_tvm">GitHub</a> for more details.<br>
+        For future development, please use the <a href="https://github.com/renesas/ruhmi-mpu-drp-ai3">RUHMI MPU DRP-AI3</a>, as an alternative tool.
+      </div>
+    </div>
     <div class="wrapper">
       <header>
         <!-- <h1><a href="https://renesas-rz.github.io/rzv_ai_sdk/8.10/">Renesas RZ/V AI</a></h1> -->
-
         <h1 class="web-title"><a href="https://renesas-rz.github.io/rzv_ai_sdk/8.10/">Renesas <br class="br-sp-web-title">RZ/V AI</a></h1>
         <p class="version"><u><a class="version" href="https://renesas-rz.github.io/rzv_ai_sdk/8.10/version.html">Rev.8.10</a></u></p>
         
@@ -1263,6 +1280,72 @@ patch <span class="nt">-p1</span> &lt; 0006-fix-codec-s2idle-for-RZV2HN-AI_SDK-v
         </ol>
       </li>
       <!-- End of Patch file to fix DRP-AI/DRP Driver issue. -->
+      <!-- Start of Patch file to fix I2C issue. -->
+      <li>Apply patch file to fix I2C issue.<br />
+        <ol type="A">
+          <li>
+            Obtain the patch file from the link below.
+            <table class="mytable">
+              <tr>
+                <th>Patch file link</th>
+                <th>Description</th>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/renesas-rz/rzv_ai_sdk/releases/download/v8.10/0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2H-AI_SDK-v8.00.patch">
+                    0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2H-AI_SDK-v8.00.patch
+                  </a>
+                </td>
+                <td>
+                  patch file for fixing I2C issue
+                </td>
+              </tr>
+            </table>
+          </li>
+          <li>
+            Copy and apply the patch file.
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">cp</span> &lt;Path to the file&gt;/0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2H-AI_SDK-v8.00.patch <span class="k">${</span><span class="nv">YOCTO_WORK</span><span class="k">}</span>
+<span class="nb">cd</span> <span class="k">${</span><span class="nv">YOCTO_WORK</span><span class="k">}</span>
+patch <span class="nt">-p1</span> &lt; 0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2H-AI_SDK-v8.00.patch</code></pre></figure>
+
+          </li>
+        </ol>
+      </li>
+      <!-- End of Patch file to fix I2C issue. -->
+      <!-- Start of Patch file to fix DCDC issue. -->
+      <li>Apply patch file to fix DCDC issue.<br />
+        <ol type="A">
+          <li>
+            Obtain the patch file from the link below.
+            <table class="mytable">
+              <tr>
+                <th>Patch file link</th>
+                <th>Description</th>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/renesas-rz/rzv_ai_sdk/releases/download/v8.10/0011-remove-unused-PMIC-I2C-initialization-and-fix-Ethern-for-RZV2H-AI_SDK-v8.00.patch">
+                    0011-remove-unused-PMIC-I2C-initialization-and-fix-Ethern-for-RZV2H-AI_SDK-v8.00.patch
+                  </a>
+                </td>
+                <td>
+                  patch file for fixing DCDC issue
+                </td>
+              </tr>
+            </table>
+          </li>
+          <li>
+            Copy and apply the patch file.
+
+<figure class="highlight"><pre><code class="language-shell" data-lang="shell"><span class="nb">cp</span> &lt;Path to the file&gt;/0011-remove-unused-PMIC-I2C-initialization-and-fix-Ethern-for-RZV2H-AI_SDK-v8.00.patch <span class="k">${</span><span class="nv">YOCTO_WORK</span><span class="k">}</span>
+<span class="nb">cd</span> <span class="k">${</span><span class="nv">YOCTO_WORK</span><span class="k">}</span>
+patch <span class="nt">-p1</span> &lt; 0011-remove-unused-PMIC-I2C-initialization-and-fix-Ethern-for-RZV2H-AI_SDK-v8.00.patch</code></pre></figure>
+
+          </li>
+        </ol>
+      </li>
+      <!-- End of Patch file to fix DCDC issue. -->
     </ol>
   </li>
   <li id="step3-6">Check the working directory to confirm Yocto recipes content.
@@ -1279,6 +1362,8 @@ patch <span class="nt">-p1</span> &lt; 0006-fix-codec-s2idle-for-RZV2HN-AI_SDK-v
 0004-fix-drpai-s2idle-for-RZV2HN-AI_SDK-v8.00.patch
 0005-fix-opencva-s2idle-for-RZV2HN-AI_SDK-v8.00.patch
 0006-fix-codec-s2idle-for-RZV2HN-AI_SDK-v8.00.patch
+0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2H-AI_SDK-v8.00.patch
+0011-remove-unused-PMIC-I2C-initialization-and-fix-Ethern-for-RZV2H-AI_SDK-v8.00.patch
 e-CAM22_CURZ<span class="k">*</span>.patch
 meta-arm
 meta-econsys
@@ -1552,6 +1637,12 @@ please add new issues to AI SDK GitHub issues.<br />
       if (type === "old")
       {
         document.querySelectorAll(".latest-banner").forEach(elm => elm.style.display="block");
+        document.querySelectorAll("header, body, section").forEach(elm => elm.classList.add("old-height"));
+        document.querySelectorAll("body").forEach(elm => elm.classList.add("old-body"));
+      }
+      if (type === "no-support")
+      {
+        document.querySelectorAll(".no-support-banner").forEach(elm => elm.style.display="block");
         document.querySelectorAll("header, body, section").forEach(elm => elm.classList.add("old-height"));
         document.querySelectorAll("body").forEach(elm => elm.classList.add("old-body"));
       }
