@@ -1150,7 +1150,7 @@ To check RZ/V AI related videos, please see <a href="https://youtube.com/playlis
                     </td>
                     <td>
                         <small>
-                        RUHMI (Robust Unified Heterogeneous Model Integration) for RZ/V series is a framework for AI model optimization and deployment, powered by EdgeCortix&reg; MERA.<br>
+                        RUHMI (Robust Unified Heterogeneous Model Integration) for RZ/V series is a framework for AI model optimization and deployment.<br>
                         <b>Automatically installed in AI SDK.</b>
                         </small>
                     </td>

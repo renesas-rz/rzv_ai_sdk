@@ -251,7 +251,7 @@ title: RZ/V AI Software Overview
             RUHMI AI compiler for RZ/V (DRP-AI TVM)
         </div>
         <div class="col-12">
-            RUHMI AI compiler for RZ/V (DRP-AI TVM) is a framework for AI model optimization and deployment powered by EdgeCortix&reg; MERA, which is a tool to compile your own AI models (including BYOM) to get the executable format on RZ/V series.
+            RUHMI AI compiler for RZ/V (DRP-AI TVM) is a framework for AI model optimization and deployment, which is a tool to compile your own AI models (including BYOM) to get the executable format on RZ/V series.
             <br>
             <br>
             RZ/V AI Applications (Apps) provide a set of pre-compiled AI models by validated RUHMI AI compiler for RZ/V version and the application source code.
@@ -888,7 +888,7 @@ title: RZ/V AI Software Overview
                         </td>
                         <td>
                             <h6 class="mb-1">
-                                A framework for AI model optimization and deployment, powered by EdgeCortix&reg; MERA, which is a tool to compile your own AI models (including BYOM) to get the executable format on RZ/V series.<br>
+                                A framework for AI model optimization and deployment, which is a tool to compile your own AI models (including BYOM) to get the executable format on RZ/V series.<br>
                                 <span style="color: red;">
                                     Note: AI SDK also includes RUHMI AI compiler for RZ/V. However it is not the <b>latest</b> version.
                                     <br>  

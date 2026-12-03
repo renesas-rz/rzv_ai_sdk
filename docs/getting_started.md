@@ -1865,6 +1865,61 @@ sudo mount /dev/sdb2 /mnt/sd
             Change <code>/dev/sdb</code> to your microSD card device name.<br>
           </div>
         </li>
+        <!-- Start: Delete if mera is deleted. -->
+        <li>
+          Copy the necessary files from Docker container to the root filesystem on the board.<br>
+          <ol>
+            <li>
+              Run the following command to start the Docker container created in <a href="#step5">Step 5</a>.
+              <div class="cnt_prod cnt_prod-bg cnt_V2L">
+{% highlight shell%}
+sudo docker start -i rzv2l_ai_sdk_container
+{% endhighlight %}
+              </div>
+              <div class="cnt_prod cnt_prod-bg cnt_V2H">
+{% highlight shell%}
+sudo docker start -i rzv2h_ai_sdk_container
+{% endhighlight %}
+              </div>
+              <div class="cnt_prod cnt_prod-bg cnt_V2N">
+{% highlight shell%}
+sudo docker start -i rzv2n_ai_sdk_container
+{% endhighlight %}
+              </div>
+            </li>
+            <li>
+              In the Docker container, run the following command to copy the necessary files to the host machine.
+              <div class="cnt_prod cnt_prod-bg cnt_V2L">
+{% highlight shell%}
+cp /drp-ai_tvm/obj/build_runtime/v2m/lib/ /drp-ai_tvm/data -r
+{% endhighlight %}
+              </div>
+              <div class="cnt_prod cnt_prod-bg cnt_V2H">
+{% highlight shell%}
+cp /drp-ai_tvm/obj/build_runtime/v2h/lib/ /drp-ai_tvm/data -r
+{% endhighlight %}
+              </div>
+              <div class="cnt_prod cnt_prod-bg cnt_V2N">
+{% highlight shell%}
+cp /drp-ai_tvm/obj/build_runtime/v2h/lib/ /drp-ai_tvm/data -r
+{% endhighlight %}
+              </div>
+            </li>
+            <li>
+              Exit the Docker container.
+{% highlight shell%}
+exit
+{% endhighlight %}
+            </li>
+            <li>
+              Copy the files in the "<code>lib</code>" directory to the root filesystem on the board.
+{% highlight shell%}
+sudo cp $WORK/ai_sdk_setup/data/lib/* /mnt/sd/usr/lib 
+{% endhighlight %}
+            </li>
+          </ol>
+        </li>
+        <!-- End: Delete if mera is deleted. -->
         <li>
           Create the application directory on root filesystem.
 {% highlight shell %}

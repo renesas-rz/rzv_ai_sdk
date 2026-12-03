@@ -36,7 +36,7 @@
       .old-height {
         height: 95vh;
       }
-      .latest-banner {
+      .latest-banner, .no-support-banner {
         display: none;
       }
       .latest-banner_show {
@@ -48,14 +48,26 @@
         font-weight: bold;
         line-height: 1.5em;
       }
-      .latest-banner_show a {
+      .no-support-banner_show {
+        background-color: rgb(255, 249, 141);
+        height: 5vh;
+        /* display: flex; */
+        /* align-items:center; */
+        text-align: center;
+        /* justify-content: center; */
+        color: #494949;
+        font-size: 1.5vh;
+        font-weight: bold;
+        line-height: 1.5em;
+      }
+      .latest-banner_show a, .no-support-banner_show a {
         color: #ff0000;
       }
-      .latest-banner_show a:hover, .latest-banner_show a:focus {
+      .latest-banner_show a:hover, .latest-banner_show a:focus, .no-support-banner_show a:hover, .no-support-banner_show a:focus {
         color: #7d0000;
       }
       @media print, screen and (max-width: 960px) {
-        .latest-banner_show {
+        .latest-banner_show, .no-support-banner_show {
           width: 100%;
           padding-right: 60px;
           font-size: small;
@@ -83,10 +95,15 @@
         </a>
       </div>
     </div>
+    <div class="no-support-banner ">
+      <div class=" no-support-banner_show">
+        RUHMI for RZ/V R2026-06-30 release (DRP-AI TVM) will be end-of-life and retired effective Nov. 27, 2026. See <a href="https://github.com/renesas-rz/rzv_drp-ai_tvm">GitHub</a> for more details.<br>
+        For future development, please use the <a href="https://github.com/renesas/ruhmi-mpu-drp-ai3">RUHMI MPU DRP-AI3</a>, as an alternative tool.
+      </div>
+    </div>
     <div class="wrapper">
       <header>
         <!-- <h1><a href="{{ "/" | absolute_url }}">{{ site.title | default: site.github.repository_name }}</a></h1> -->
-
         <h1 class="web-title"><a href="{{ "/" | absolute_url }}">Renesas <br class="br-sp-web-title">RZ/V AI</a></h1>
         <p class="version"><u><a class="version" href="{{ site.url }}{{ site.baseurl }}{% link version.md %}">Rev.{{ site.version }}</a></u></p>
         {% if site.logo %}
@@ -780,6 +797,12 @@
       if (type === "old")
       {
         document.querySelectorAll(".latest-banner").forEach(elm => elm.style.display="block");
+        document.querySelectorAll("header, body, section").forEach(elm => elm.classList.add("old-height"));
+        document.querySelectorAll("body").forEach(elm => elm.classList.add("old-body"));
+      }
+      if (type === "no-support")
+      {
+        document.querySelectorAll(".no-support-banner").forEach(elm => elm.style.display="block");
         document.querySelectorAll("header, body, section").forEach(elm => elm.classList.add("old-height"));
         document.querySelectorAll("body").forEach(elm => elm.classList.add("old-body"));
       }

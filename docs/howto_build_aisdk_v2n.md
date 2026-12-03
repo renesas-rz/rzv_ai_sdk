@@ -441,6 +441,123 @@ patch -p1 < 0006-fix-codec-s2idle-for-RZV2HN-AI_SDK-v8.00.patch
         </ol>
       </li>
       <!-- End of Patch file to fix DRP-AI/DRP Driver issue. -->
+      <!-- Start of Patch file to fix HW reset issue. -->
+      <li>Apply patch files to fix HW reset issue.<br>
+        <ol type="A">
+          <li>
+            Obtain the three patch files from the links below.
+            <table class="mytable">
+              <tr>
+                <th>Patch file link</th>
+                <th>Description</th>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/renesas-rz/rzv_ai_sdk/releases/download/v8.10/0007-drpai-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch">
+                    0007-drpai-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch
+                  </a>
+                </td>
+                <td rowspan="3">
+                  patch files for fixing HW reset issue
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/renesas-rz/rzv_ai_sdk/releases/download/v8.10/0008-drp-opencva-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch">
+                    0008-drp-opencva-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/renesas-rz/rzv_ai_sdk/releases/download/v8.10/0009-drp-codecs-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch">
+                    0009-drp-codecs-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </li>
+          <li>
+            Copy and apply the patch files.
+{% highlight shell%}
+cp <Path to the file>/0007-drpai-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch ${YOCTO_WORK}
+cp <Path to the file>/0008-drp-opencva-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch ${YOCTO_WORK}
+cp <Path to the file>/0009-drp-codecs-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch ${YOCTO_WORK}
+cd ${YOCTO_WORK}
+patch -p1 < 0007-drpai-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch
+patch -p1 < 0008-drp-opencva-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch
+patch -p1 < 0009-drp-codecs-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch
+{% endhighlight %}
+          </li>
+        </ol>
+      </li>
+      <!-- End of Patch file to fix HW reset issue. -->
+      <!-- Start of Patch file to fix I2C issue. -->
+      <li>Apply patch file to fix I2C issue.<br>
+        <ol type="A">
+          <li>
+            Obtain the patch file from the link below.
+            <table class="mytable">
+              <tr>
+                <th>Patch file link</th>
+                <th>Description</th>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/renesas-rz/rzv_ai_sdk/releases/download/v8.10/0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2N-AI_SDK-v8.00.patch">
+                    0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2N-AI_SDK-v8.00.patch
+                  </a>
+                </td>
+                <td rowspan="3">
+                  patch file for fixing I2C issue
+                </td>
+              </tr>
+            </table>
+          </li>
+          <li>
+            Copy and apply the patch file.
+{% highlight shell%}
+cp <Path to the file>/0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2N-AI_SDK-v8.00.patch ${YOCTO_WORK}
+cd ${YOCTO_WORK}
+patch -p1 < 0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2N-AI_SDK-v8.00.patch
+{% endhighlight %}
+          </li>
+        </ol>
+      </li>
+      <!-- End of Patch file to fix I2C issue. -->
+      <!-- Start of Patch file to fix DCDC issue. -->
+      <li>Apply patch file to fix DCDC issue.<br>
+        <ol type="A">
+          <li>
+            Obtain the patch file from the link below.
+            <table class="mytable">
+              <tr>
+                <th>Patch file link</th>
+                <th>Description</th>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/renesas-rz/rzv_ai_sdk/releases/download/v8.10/0011-fix-Ethernet-boot-failure-when-reset-for-EVK-for-RZV2N-AI_SDK-v8.00.patch">
+                    0011-fix-Ethernet-boot-failure-when-reset-for-EVK-for-RZV2N-AI_SDK-v8.00.patch
+                  </a>
+                </td>
+                <td rowspan="3">
+                  patch file for fixing DCDC issue
+                </td>
+              </tr>
+            </table>
+          </li>
+          <li>
+            Copy and apply the patch file.
+{% highlight shell%}
+cp <Path to the file>/0011-fix-Ethernet-boot-failure-when-reset-for-EVK-for-RZV2N-AI_SDK-v8.00.patch ${YOCTO_WORK}
+cd ${YOCTO_WORK}
+patch -p1 < 0011-fix-Ethernet-boot-failure-when-reset-for-EVK-for-RZV2N-AI_SDK-v8.00.patch
+{% endhighlight %}
+          </li>
+        </ol>
+      </li>
+      <!-- End of Patch file to fix DCDC issue. -->
     </ol>
   </li>
   <li id="step3-6">Check the working directory to confirm Yocto recipes content.
@@ -457,6 +574,11 @@ ls -1 ${YOCTO_WORK}
 0004-fix-drpai-s2idle-for-RZV2HN-AI_SDK-v8.00.patch
 0005-fix-opencva-s2idle-for-RZV2HN-AI_SDK-v8.00.patch
 0006-fix-codec-s2idle-for-RZV2HN-AI_SDK-v8.00.patch
+0007-drpai-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch
+0008-drp-opencva-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch
+0009-drp-codecs-fix-shared-memory-init-for-RZV2N-AI_SDK-v8.00.patch
+0010-add-settings-to-initialize-both-the-SCL-rising-time-tr-and-falling-time-tf-parameters-to-0-ns-for-RZV2N-AI_SDK-v8.00.patch
+0011-fix-Ethernet-boot-failure-when-reset-for-EVK-for-RZV2N-AI_SDK-v8.00.patch
 e-CAM22_CURZ*.patch
 meta-arm
 meta-econsys
